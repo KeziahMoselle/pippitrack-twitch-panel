@@ -3,18 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "axios": "^1.23.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-icons": "^5.7.0",
-    "react-scripts": "5.0.1",
-    "swr": "^2.5.1",
-    "timeago.js": "^4.3.1"
+    "@reach/tabs": "^0.16.4",
+    "axios": "^0.26.1",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-icons": "^4.3.1",
+    "react-scripts": "5.0.0",
+    "swr": "^1.2.2",
+    "timeago.js": "^4.0.2"
   },
   "scripts": {
     "start": "set PORT=8080&&react-scripts start",
     "build": "set GENERATE_SOURCEMAP=false&&react-scripts build",
-    "build:zip": "node scripts/build-zip.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -38,9 +38,8 @@
   },
   "devDependencies": {
     "@whiterussianstudio/tailwind-easing": "^1.0.0",
-    "archiver": "^7.0.1",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.17"
+    "autoprefixer": "^10.4.2",
+    "postcss": "^8.4.8",
+    "tailwindcss": "^3.0.23"
   }
 }

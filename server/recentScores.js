@@ -31,22 +31,17 @@ async function recentScores(request, reply) {
       return JSON.parse(cached)
     }
 
-    if (!auth.cache.v2) {
-      await auth.login({
-        type: 'v2',
-        client_id: process.env.OSU_CLIENT_ID,
-        client_secret: process.env.OSU_CLIENT_SECRET,
-      })
+    const isLoggedIn = await auth.isLogin()
+    if (!isLoggedIn) {
+      await auth.login(process.env.OSU_CLIENT_ID, process.env.OSU_CLIENT_SECRET)
       console.log('[osu!oauth] Logged in')
     }
 
     countRequests()
-    const response = await v2.scores.list({
-      type: 'user_recent',
-      user_id: Number(id),
+    const response = await v2.scores.users.recent(id, {
       mode: mode,
       limit: Number(recent_limit),
-      include_fails: true,
+      include_fails: '1',
     })
 
     console.log(`[${key}]: Fetched ${response.length} scores. (${response?.[0]?.user?.username})`)
