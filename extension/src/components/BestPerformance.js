@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from "./Tabs";
 import useSWR from 'swr'
 import { refreshIntervalBestPerformance } from '../constants'
 import usePercent from '../hooks/usePercent'

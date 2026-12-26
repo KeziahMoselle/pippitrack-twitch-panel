@@ -17,10 +17,10 @@
   },
   "homepage": "https://github.com/KeziahMoselle/pippitrack-twitch-panel#readme",
   "dependencies": {
-    "dotenv": "^16.0.0",
-    "fastify": "^3.27.3",
-    "fastify-cors": "^6.0.3",
-    "ioredis": "^4.28.5",
-    "osu-api-extended": "^2.1.4"
+    "@fastify/cors": "^11.4.3",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.12.10",
+    "ioredis": "^5.8.2",
+    "osu-api-extended": "^3.2.1"
   }
 }

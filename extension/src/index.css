@@ -48,7 +48,7 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
-[data-reach-tab-list] {
+[role="tablist"] {
   display: flex;
 }
 

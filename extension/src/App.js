@@ -1,4 +1,4 @@
-import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from "./components/Tabs";
 import { useEffect, useState } from "react";
 import BestPerformance from "./components/BestPerformance";
 import RecentScores from "./components/RecentScores";
