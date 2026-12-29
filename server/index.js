@@ -1,16 +1,21 @@
 const dotenv = require('dotenv')
 dotenv.config()
+
+if (process.env.NODE_ENV !== 'production') {
+  require('../mini-redis.js').startMiniRedis()
+}
+
 const fastify = require('fastify')
 const topPlays = require('./topPlays')
 const fastifyCors = require('fastify-cors')
 const recentScores = require('./recentScores')
 const pinnedScores = require('./pinnedScores')
+const userProfile = require('./userProfile')
+const userPeak = require('./userPeak')
+const userHiscores = require('./userHiscores')
 
 class Api {
 
-  /**
-   * @type {fastify.FastifyInstance}
-   */
   server = fastify()
   port = null
 
@@ -62,6 +67,39 @@ class Api {
         }
       },
       handler: recentScores
+    })
+    this.server.route({
+      method: 'GET',
+      url: '/v1/user',
+      schema: {
+        querystring: {
+          id: { type: 'string' },
+          mode: { type: 'string' },
+        }
+      },
+      handler: userProfile
+    })
+    this.server.route({
+      method: 'GET',
+      url: '/v1/user/peak',
+      schema: {
+        querystring: {
+          id: { type: 'string' },
+          mode: { type: 'string' },
+        }
+      },
+      handler: userPeak
+    })
+    this.server.route({
+      method: 'GET',
+      url: '/v1/user/hiscores',
+      schema: {
+        querystring: {
+          id: { type: 'string' },
+          mode: { type: 'string' },
+        }
+      },
+      handler: userHiscores
     })
   }
 

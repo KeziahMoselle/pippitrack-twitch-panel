@@ -1,6 +1,5 @@
 const redis = require("../redis");
 
-// Cache expires in 30m
 const EX = 1800
 
 async function countRequests() {

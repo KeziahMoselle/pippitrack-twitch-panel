@@ -1,18 +1,11 @@
 const fastify = require('fastify')
 const { v2, auth } = require('osu-api-extended')
 const countRequests = require('./libs/countRequests')
+const { enrichWithModdedSR } = require('./libs/moddedStars')
 const redis = require('./redis')
 
-// Cache expires in 1 hour
 const EX = 3600
 
-/**
- * Send pinned scores
- *
- * @param {fastify.FastifyRequest} request
- * @param {fastify.FastifyReply} reply
- * @return {*}
- */
 async function pinnedScores(request, reply) {
   if (process.env.NODE_ENV !== 'development') {
     if (!request.headers.origin === 'https://www.twitch.tv') {
@@ -42,6 +35,8 @@ async function pinnedScores(request, reply) {
       mode: mode,
       limit: Number(pinned_limit)
     })
+
+    await enrichWithModdedSR(response)
 
     console.log(`[${key}]: Fetched ${response.length} scores. (${response?.[0]?.user?.username})`)
 

@@ -1,18 +1,11 @@
 const fastify = require('fastify')
 const { v2, auth } = require('osu-api-extended')
 const countRequests = require('./libs/countRequests')
+const { enrichWithModdedSR } = require('./libs/moddedStars')
 const redis = require('./redis')
 
-// Cache expires in 30 seconds
 const EX = 30
 
-/**
- * Send recent scores
- *
- * @param {fastify.FastifyRequest} request
- * @param {fastify.FastifyReply} reply
- * @return {*}
- */
 async function recentScores(request, reply) {
   if (process.env.NODE_ENV !== 'development') {
     if (!request.headers.origin === 'https://www.twitch.tv') {
@@ -43,6 +36,8 @@ async function recentScores(request, reply) {
       limit: Number(recent_limit),
       include_fails: '1',
     })
+
+    await enrichWithModdedSR(response)
 
     console.log(`[${key}]: Fetched ${response.length} scores. (${response?.[0]?.user?.username})`)
 

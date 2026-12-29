@@ -1,6 +1,10 @@
 const Redis = require('ioredis')
 
-const redis = new Redis(process.env.REDIS_URL, {
+const redisUrl = process.env.REDIS_URL || (
+  process.env.NODE_ENV !== 'production' ? 'redis://127.0.0.1:6379' : undefined
+)
+
+const redis = new Redis(redisUrl, {
   reconnectOnError() {
     return true
   }

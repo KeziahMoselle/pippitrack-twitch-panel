@@ -17,7 +17,7 @@ Display top plays and recent scores that auto updates on your Twitch channel.
 
 ### Requirements
 
-- Node 16
+- Node 20.19+ (required by Vite)
 - [Railway](https://railway.app/) environment
 - [Railway CLI](https://docs.railway.app/develop/cli)
 

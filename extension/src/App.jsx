@@ -1,10 +1,11 @@
-import { Tabs, TabList, Tab, TabPanels, TabPanel } from "@reach/tabs";
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from "./components/Tabs";
 import { useEffect, useState } from "react";
 import BestPerformance from "./components/BestPerformance";
 import RecentScores from "./components/RecentScores";
 import PinnedScores from './components/PinnedScores'
+import Profile from './components/Profile'
 import getConfig from "./libs/getConfig";
-import { FiClock, FiAward, FiHeart } from 'react-icons/fi'
+import { FiAward, FiHeart, FiUser } from 'react-icons/fi'
 
 function App() {
   const [tabIndex, setTabIndex] = useState(1);
@@ -47,18 +48,39 @@ function App() {
   return (
     <div className="app">
       <Tabs index={tabIndex} onChange={handleTabsChange}>
-        <TabList className="text-xxs">
+        <TabList>
           <Tab className="tab">
-            <FiHeart className="h-5 w-5" fill={`${tabIndex === 0 ? '#FFFFFF': ''}`} />
+            <FiHeart className="tab-icon tab-icon-heart h-5 w-5" fill={`${tabIndex === 0 ? '#FFFFFF': ''}`} />
             Pinned
           </Tab>
           <Tab className="tab">
-            <FiAward className="h-5 w-5" fill={`${tabIndex === 1 ? '#FFFFFF': ''}`} />
+            <FiAward className="tab-icon tab-icon-award h-5 w-5" fill={`${tabIndex === 1 ? '#FFFFFF': ''}`} />
             Best
           </Tab>
           <Tab className="tab">
-            <FiClock className="h-5 w-5" fill={`${tabIndex === 2 ? '#FFFFFF': ''}`} />
+            <img
+              className="tab-icon tab-mode-icon"
+              src={`/images/modes/mode-${config.mode || 'osu'}.png`}
+              alt={config.mode || 'osu'}
+            />
             Recent
+          </Tab>
+          <Tab className="tab">
+            <img
+              className="tab-icon tab-icon-user tab-avatar"
+              src={`https://a.ppy.sh/${config.id}`}
+              alt=""
+              onError={(e) => {
+                e.target.style.display = 'none'
+                e.target.nextSibling.style.display = ''
+              }}
+            />
+            <FiUser
+              className="tab-icon tab-icon-user h-5 w-5"
+              style={{ display: 'none' }}
+              fill={`${tabIndex === 3 ? '#FFFFFF' : ''}`}
+            />
+            Profile
           </Tab>
         </TabList>
 
@@ -71,6 +93,9 @@ function App() {
           </TabPanel>
           <TabPanel className="py-8 px-4">
             <RecentScores config={config}/>
+          </TabPanel>
+          <TabPanel>
+            <Profile config={config}/>
           </TabPanel>
         </TabPanels>
       </Tabs>

@@ -8,118 +8,338 @@
     <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root">
-      <form>
-        <label for="id">Your osu! id</label>
-        <input type="number" name="id" id="id" placeholder="5914915" />
-        <p class="small">
-          Your osu! id is the number part of your profile URL (here in pink).
-          https://osu.ppy.sh/users/<span class="accent">5914915</span>
-        </p>
-        <label for="mode">Mode</label>
-        <select name="mode" id="mode">
-          <option selected value="osu">Standard</option>
-          <option value="fruits">Catch The Beat</option>
-          <option value="mania">Mania</option>
-          <option value="taiko">Taiko</option>
-        </select>
-        <label for="best_limit">Best performance limit</label>
-        <select name="best_limit" id="best_limit">
-          <option value="5">5</option>
-          <option selected value="10">10</option>
-          <option value="15">15</option>
-          <option value="25">25</option>
-          <option value="50">50</option>
-          <option value="75">75</option>
-          <option value="100">100</option>
-        </select>
-        <p class="small">
-          (100 is recommended for accurate recent tops but is more expensive)
-        </p>
-        <label for="recent_limit">Recent scores limit</label>
-        <select name="recent_limit" id="recent_limit">
-          <option value="5">5</option>
-          <option selected value="10">10</option>
-          <option value="15">15</option>
-          <option value="25">25</option>
-          <option value="50">50</option>
-          <option value="75">75</option>
-          <option value="100">100</option>
-        </select>
-        <input type="submit" value="Save" />
-      </form>
-      <p id="message"></p>
+      <div class="config-card">
+        <h1 class="config-title">PippiTrack Settings</h1>
+        <form>
+          <label for="id">Your osu! id</label>
+          <input type="number" name="id" id="id" value="5914915" placeholder="5914915" required />
+          <p class="small url-hint">
+            https://osu.ppy.sh/users/<span class="accent url-accent">5914915<svg class="url-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg></span>
+          </p>
+          <div id="user-preview" class="user-preview" hidden>
+            <img id="preview-mode-icon" class="preview-mode-icon" alt="" />
+            <img id="preview-avatar" class="preview-avatar" alt="" />
+            <div class="preview-info">
+              <span id="preview-username" class="preview-username"></span>
+              <span id="preview-country" class="preview-country"></span>
+            </div>
+            <div class="preview-stats">
+              <span id="preview-pp" class="preview-stat"></span>
+              <span id="preview-rank" class="preview-stat"></span>
+            </div>
+          </div>
+          <p id="preview-error" class="preview-error" hidden></p>
+          <label for="mode">Mode</label>
+          <select name="mode" id="mode">
+            <option selected value="osu">Standard</option>
+            <option value="fruits">Catch The Beat</option>
+            <option value="mania">Mania</option>
+            <option value="taiko">Taiko</option>
+          </select>
+          <label for="best_limit">Best performance limit</label>
+          <select name="best_limit" id="best_limit">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="75">75</option>
+            <option value="100">100</option>
+            <option selected value="200">200</option>
+          </select>
+          <label for="recent_limit">Recent scores limit</label>
+          <select name="recent_limit" id="recent_limit">
+            <option value="5">5</option>
+            <option selected value="10">10</option>
+            <option value="15">15</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="75">75</option>
+            <option value="100">100</option>
+          </select>
+          <input type="submit" value="Save" />
+        </form>
+        <p id="message"></p>
+      </div>
     </div>
 
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600&display=swap");
 
-      html,
-      body {
-        height: 100%;
+      * {
+        box-sizing: border-box;
       }
 
       body {
         background-color: #0e0e10;
         color: white;
-        font-size: 24px;
+        font-size: 16px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
         margin: 0;
+        padding: 1rem;
         font-family: "Exo 2", -apple-system, BlinkMacSystemFont, "Segoe UI",
           "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
           "Helvetica Neue", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .config-card {
+        background: #18181b;
+        border-radius: 16px;
+        padding: 1.5rem;
+        width: 440px;
+        border: 1px solid #2a2a2e;
+      }
+
+      .config-title {
+        font-family: "Exo 2", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 0 1rem 0;
+        color: #ff66ab;
+        letter-spacing: -0.02em;
       }
 
       form {
         display: flex;
         flex-direction: column;
-        max-width: 300px;
-        margin: 0 auto;
       }
 
       label {
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
+        margin-top: 0.75rem;
+        margin-bottom: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #b7b1e5;
+        letter-spacing: 0.02em;
+      }
+
+      label:first-of-type {
+        margin-top: 0;
       }
 
       input,
       select {
-        border: none;
-        padding: 0.5rem 1rem;
+        border: 1px solid #2a2a2e;
+        padding: 0.75rem 1rem;
         border-radius: 10px;
-        font-size: 18px;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 500;
+        font-family: "Exo 2", sans-serif;
+        background: #0e0e10;
+        color: white;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #ff66ab;
+        box-shadow: 0 0 0 3px rgba(255, 102, 171, 0.15);
+      }
+
+      input:invalid {
+        border-color: #ff6666;
+        box-shadow: 0 0 0 3px rgba(255, 102, 102, 0.15);
+      }
+
+      input:invalid:focus {
+        border-color: #ff6666;
+        box-shadow: 0 0 0 3px rgba(255, 102, 102, 0.15);
       }
 
       input::placeholder {
-        opacity: 0.5;
+        opacity: 0.4;
+        color: #8b8b8d;
+      }
+
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b8b8d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1rem;
+        padding-right: 2.5rem;
       }
 
       input[type="submit"] {
         text-transform: uppercase;
-        padding: 0.5rem 1rem;
+        padding: 0.75rem 1rem;
         background-color: #b3306b;
         color: white;
         border: none;
-        font-family: "Exo 2";
-        font-weight: 600;
-        font-size: 18px;
+        font-family: "Exo 2", sans-serif;
+        font-weight: 700;
+        font-size: 0.875rem;
+        letter-spacing: 0.08em;
         border-radius: 10px;
-        margin-top: 2rem;
+        margin-top: 1.25rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #ff66ab;
+      }
+
+      input[type="submit"]:active {
+        transform: scale(0.98);
+      }
+
+      input[type="submit"]:focus-visible {
+        outline: 2px solid #ff66ab;
+        outline-offset: 2px;
       }
 
       .accent {
         color: #ff66ab;
+        font-weight: 600;
       }
 
       .small {
-        font-size: 14px;
+        font-size: 0.8125rem;
+        color: #8b8b8d;
+        line-height: 1.5;
+        margin: 0.5rem 0 0 0;
+      }
+
+      .url-hint {
+        position: relative;
+        margin-bottom: 8px;
+      }
+
+      .url-accent {
+        position: relative;
+      }
+
+      .url-arrow {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 16px;
+        color: #ff66ab;
+        margin-top: 2px;
+      }
+
+      .user-preview {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        background: #0e0e10;
+        border: 1px solid #2a2a2e;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .preview-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #18181b;
+        position: relative;
+        z-index: 1;
+      }
+
+      .preview-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .preview-username {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: white;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .preview-country {
+        font-size: 0.75rem;
+        color: #8b8b8d;
+      }
+
+      .preview-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      .preview-mode-icon {
+        position: absolute;
+        top: 50%;
+        left: calc(50% + 20px);
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        opacity: 0.15;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .preview-stat {
+        position: relative;
+        z-index: 1;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #ff66ab;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .preview-error {
+        font-size: 0.8125rem;
+        color: #ff6666;
+        margin: 0.5rem 0 0 0;
       }
 
       p {
         text-align: center;
+      }
+
+      #message {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: #66cc66;
+        min-height: 1.25rem;
+        text-align: center;
+      }
+
+      #message.error {
+        color: #ff6666;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
 

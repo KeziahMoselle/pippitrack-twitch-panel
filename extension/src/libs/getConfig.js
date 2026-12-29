@@ -1,11 +1,11 @@
 function getConfig() {
   return new Promise((resolve, reject) => {
-    if (process.env.NODE_ENV === 'development') {
+    if (import.meta.env.DEV) {
       console.log('PippiTrack: get config for development mode.')
       return resolve({
         id: '5914915',
         mode: 'osu',
-        best_limit: 15,
+        best_limit: 200,
         recent_limit: 15,
       })
     }
