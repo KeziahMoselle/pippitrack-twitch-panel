@@ -1,3 +1,5 @@
+import osutrackFavicon from '../assets/osutrack-favicon.png'
+
 export default function OsutrackCredit() {
   return (
     <a
@@ -9,7 +11,7 @@ export default function OsutrackCredit() {
       onClick={(e) => e.stopPropagation()}
     >
       <img
-        src="https://www.google.com/s2/favicons?domain=ameobea.me&sz=16"
+        src={osutrackFavicon}
         alt="osutrack"
         width={10}
         height={10}

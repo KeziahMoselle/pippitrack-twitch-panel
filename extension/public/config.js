@@ -51,7 +51,7 @@ async function lookupUser(id) {
     if (user.message) throw new Error(user.message)
 
     previewAvatar.src = user.avatar_url || ''
-    previewModeIcon.src = `/images/modes/mode-${mode}.png`
+    previewModeIcon.src = `images/modes/mode-${mode}.png`
     previewModeIcon.alt = mode
     previewUsername.textContent = user.username || 'Unknown'
     previewCountry.textContent = user.country

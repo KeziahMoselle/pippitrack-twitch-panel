@@ -6,6 +6,17 @@ import PinnedScores from './components/PinnedScores'
 import Profile from './components/Profile'
 import getConfig from "./libs/getConfig";
 import { FiAward, FiHeart, FiUser } from 'react-icons/fi'
+import modeOsu from './assets/modes/mode-osu.png'
+import modeTaiko from './assets/modes/mode-taiko.png'
+import modeFruits from './assets/modes/mode-fruits.png'
+import modeMania from './assets/modes/mode-mania.png'
+
+const MODE_ICONS = {
+  osu: modeOsu,
+  taiko: modeTaiko,
+  fruits: modeFruits,
+  mania: modeMania,
+}
 
 function App() {
   const [tabIndex, setTabIndex] = useState(1);
@@ -60,7 +71,7 @@ function App() {
           <Tab className="tab">
             <img
               className="tab-icon tab-mode-icon"
-              src={`/images/modes/mode-${config.mode || 'osu'}.png`}
+              src={MODE_ICONS[config.mode] || modeOsu}
               alt={config.mode || 'osu'}
             />
             Recent
